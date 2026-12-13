@@ -13,13 +13,13 @@
 
 This document specifies a Stratum V1 mining.configure extension
 named coinbase-capacity. A mining client uses it to advertise the
-largest serialized coinbase transaction, in bytes, that it can
-accept in a mining.notify job. Pools that pay miners directly in
-the coinbase currently cap output counts conservatively so they do
-not overflow fixed buffers in legacy firmware. With this extension,
-capable clients can advertise higher capacity and receive larger
-coinbases, while legacy clients and non-supporting servers continue
-unchanged.
+largest binary coinbase transaction, in bytes (Bitcoin's non-witness
+encoding, not Stratum's hexadecimal encoding), that it can accept in
+a mining.notify job. Pools that pay miners directly in the coinbase
+currently cap output counts conservatively so they do not overflow
+fixed buffers in legacy firmware. With this extension, capable
+clients can advertise higher capacity and receive larger coinbases,
+while legacy clients and non-supporting servers continue unchanged.
 
 ## Table of Contents
 
@@ -101,19 +101,20 @@ coinbase-capacity
 
 Request parameter (in params[1]):
 
--   coinbase-capacity.bytes (integer, REQUIRED): the maximum
-    serialized coinbase transaction size, in raw bytes, that the
-    client can accept. The value MUST be a JSON integer greater
-    than or equal to 4096 (Section 3.3). Fractional numbers and
-    strings MUST NOT be sent.
+-   coinbase-capacity.bytes (integer, REQUIRED): the maximum binary
+    size of a coinbase transaction, in bytes (Bitcoin's non-witness
+    encoding, not hexadecimal JSON text), that the client can
+    accept. The value MUST be a JSON integer greater than or equal
+    to 4096 (Section 3.3). Fractional numbers and strings MUST NOT
+    be sent.
 
 The extension defines no result parameters.
 
 ### 3.2. Definition of Capacity
 
-coinbase-capacity.bytes measures the decoded byte length of the
-complete non-witness (legacy) serialized coinbase transaction
-constructed per [SV1], Section 9.2:
+coinbase-capacity.bytes measures the binary byte length of the
+complete coinbase transaction in Bitcoin's non-witness (legacy)
+encoding, constructed per [SV1], Section 9.2:
 
 ```
 coinbase_bytes = len(coinb1) + len(extranonce1)
