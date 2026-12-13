@@ -23,27 +23,27 @@ unchanged.
 
 ## Table of Contents
 
-1.  Motivation
-2.  Conventions Used in This Document
-3.  Extension Specification
-    3.1.  Extension Name and Parameter
-    3.2.  Definition of Capacity
-    3.3.  Minimum Value
-    3.4.  Request Rules
-    3.5.  Server Behavior and Response
-    3.6.  Session Lifetime
-4.  Worked Examples
-    4.1.  Wire Exchanges
-    4.2.  Sizing from a Receive Buffer
-    4.3.  Payout Outputs by Capacity
-5.  Backwards Compatibility
-6.  Security Considerations
-7.  Rationale
-8.  References
-    8.1.  Normative References
-    8.2.  Informative References
-Copyright
-Authors' Addresses
+- [1. Motivation](#1-motivation)
+- [2. Conventions Used in This Document](#2-conventions-used-in-this-document)
+- [3. Extension Specification](#3-extension-specification)
+    - [3.1. Extension Name and Parameter](#31-extension-name-and-parameter)
+    - [3.2. Definition of Capacity](#32-definition-of-capacity)
+    - [3.3. Minimum Value](#33-minimum-value)
+    - [3.4. Request Rules](#34-request-rules)
+    - [3.5. Server Behavior and Response](#35-server-behavior-and-response)
+    - [3.6. Session Lifetime](#36-session-lifetime)
+- [4. Worked Examples](#4-worked-examples)
+    - [4.1. Wire Exchanges](#41-wire-exchanges)
+    - [4.2. Sizing from a Receive Buffer](#42-sizing-from-a-receive-buffer)
+    - [4.3. Payout Outputs by Capacity](#43-payout-outputs-by-capacity)
+- [5. Backwards Compatibility](#5-backwards-compatibility)
+- [6. Security Considerations](#6-security-considerations)
+- [7. Rationale](#7-rationale)
+- [8. References](#8-references)
+    - [8.1. Normative References](#81-normative-references)
+    - [8.2. Informative References](#82-informative-references)
+- [Copyright](#copyright)
+- [Authors' Addresses](#authors-addresses)
 
 ## 1. Motivation
 
@@ -101,11 +101,11 @@ coinbase-capacity
 
 Request parameter (in params[1]):
 
-coinbase-capacity.bytes (integer, REQUIRED)
-: The maximum serialized coinbase transaction size, in raw bytes,
-    that the client can accept. The value MUST be a JSON integer
-    greater than or equal to 4096 (Section 3.3). Fractional numbers
-    and strings MUST NOT be sent.
+-   coinbase-capacity.bytes (integer, REQUIRED): the maximum
+    serialized coinbase transaction size, in raw bytes, that the
+    client can accept. The value MUST be a JSON integer greater
+    than or equal to 4096 (Section 3.3). Fractional numbers and
+    strings MUST NOT be sent.
 
 The extension defines no result parameters.
 
@@ -438,8 +438,7 @@ connection; reconnecting when it does keeps both sides simple.
 
 [BIP310]   Braiins Systems, "Stratum protocol extensions",
            BIP 310, 2018,
-           <https://github.com/bitcoin/bips/blob/master/
-           bip-0310.mediawiki>.
+           <https://github.com/bitcoin/bips/blob/master/bip-0310.mediawiki>.
 
 ### 8.2. Informative References
 
